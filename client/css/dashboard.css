@@ -426,3 +426,65 @@ td {
         right: 18px;
     }
 }
+
+a.create-button {
+    display: inline-block;
+    text-decoration: none;
+}
+
+
+
+/* Form management actions */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.table-action {
+    border: none;
+    border-radius: 5px;
+    padding: 7px 9px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.table-action:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.preview-action {
+    background: #f0efff;
+    color: #635bff;
+}
+
+.publish-action {
+    background: #e7f8ef;
+    color: #16834a;
+}
+
+.copy-action {
+    background: #eaf3ff;
+    color: #2563a8;
+}
+
+.delete-action {
+    background: #fff0f0;
+    color: #d13c3c;
+}
+
+.table-action:hover:not(:disabled) {
+    filter: brightness(0.95);
+}
+
+@media (max-width: 700px) {
+    .form-actions {
+        min-width: 190px;
+    }
+}

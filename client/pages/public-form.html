@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form | FormPay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/public-form.css">
+</head>
+
+<body>
+
+    <header class="public-header">
+        <a href="../index.html" class="brand">Form<span>Pay</span></a>
+    </header>
+
+    <main class="form-wrapper">
+
+        <div id="formStatus" class="form-status"></div>
+
+        <section class="form-card">
+
+            <div class="form-heading">
+                <h1 id="formTitle">Loading form...</h1>
+                <p id="formDescription"></p>
+            </div>
+
+            <form id="publicForm" hidden>
+                <div id="fieldsContainer"></div>
+
+                <p id="formMessage" role="status"></p>
+
+                <button type="submit" id="submitButton">
+                    Submit Registration
+                </button>
+            </form>
+
+            <div id="loadingMessage" class="message">
+                Loading form...
+            </div>
+
+        </section>
+
+        <p class="powered-by">Powered by <strong>FormPay</strong></p>
+
+    </main>
+
+    <script src="../js/public-form.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,182 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f8f9fc;
+    color: #191927;
+    min-height: 100vh;
+}
+
+.public-header {
+    background: #fff;
+    padding: 20px 7%;
+    border-bottom: 1px solid #e9e9f0;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: 700;
+    color: #191927;
+    text-decoration: none;
+}
+
+.brand span {
+    color: #635bff;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 650px;
+    margin: 55px auto;
+    padding: 0 18px;
+}
+
+.form-card {
+    background: #fff;
+    border: 1px solid #e9e9f0;
+    border-radius: 12px;
+    padding: 35px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.03);
+}
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-heading h1 {
+    font-size: 25px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.form-heading p {
+    color: #777787;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.field-group {
+    margin-bottom: 22px;
+}
+
+.field-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.required-mark {
+    color: #dc4545;
+}
+
+.field-group input,
+.field-group textarea,
+.field-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dedee8;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    background: #fff;
+}
+
+.field-group input:focus,
+.field-group textarea:focus,
+.field-group select:focus {
+    border-color: #635bff;
+    box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.1);
+}
+
+.field-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-group input {
+    width: auto;
+}
+
+.checkbox-group label {
+    margin: 0;
+    font-weight: 400;
+}
+
+#submitButton {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #635bff;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#submitButton:hover {
+    background: #5148e5;
+}
+
+#submitButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-status {
+    margin-bottom: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #b7791f;
+}
+
+#formMessage {
+    margin: 15px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.message {
+    color: #777787;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.powered-by {
+    text-align: center;
+    margin-top: 25px;
+    color: #9999a7;
+    font-size: 11px;
+}
+
+.powered-by strong {
+    color: #635bff;
+}
+
+@media (max-width: 600px) {
+    .form-wrapper {
+        margin: 30px auto;
+    }
+
+    .form-card {
+        padding: 23px 18px;
+    }
+
+    .form-heading h1 {
+        font-size: 21px;
+    }
+}

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Form | FormPay</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/builder.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        .custom-field-card {
+            padding: 16px;
+            margin-bottom: 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .field-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .remove-field {
+            border: 0;
+            background: transparent;
+            color: #dc2626;
+            cursor: pointer;
+        }
+
+        .field-required {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .field-required input {
+            width: auto;
+        }
+
+        .custom-field-card input,
+        .custom-field-card select,
+        .custom-field-card textarea {
+            width: 100%;
+        }
+
+        #fieldsList {
+            margin-top: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar" id="sidebar">
+            <a href="../index.html" class="brand">Form <span>Pay</span></a>
+
+            <button class="close-sidebar" id="closeSidebar" aria-label="Close navigation">
+                &times;
+            </button>
+
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <span>▦</span> Overview
+                </a>
+
+                <a href="create-form.html" class="nav-link active">
+                    <span>▤</span> Forms
+                </a>
+
+                <a href="dashboard.html" class="nav-link">
+                    <span>☷</span> Submissions
+                </a>
+
+                <a href="dashboard.html" class="nav-link">
+                    <span>↗</span> Transactions
+                </a>
+            </nav>
+
+            <p class="sidebar-label settings-label">PREFERENCES</p>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="user-avatar">GU</div>
+
+                <div class="user-details">
+                    <strong>Guest User</strong>
+                    <small>Organiser account</small>
+                </div>
+
+                <a href="login.html" class="logout-link" aria-label="Log out">↪</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar builder-topbar">
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <a href="dashboard.html" class="back-link">← Back to dashboard</a>
+                    <h2>Create a new form</h2>
+                    <p>Set up your form and start collecting registrations and payments.</p>
+                </div>
+
+            </header>
+
+            <div class="builder-layout">
+
+                <section class="content-card builder-card">
+
+                    <div class="builder-section-heading">
+                        <h3>Basic information</h3>
+                        <p>Tell your customers what the form is about.</p>
+                    </div>
+
+                    <form id="creatform">
+
+                        <div class="builder-field">
+                            <label for="formTitle">Form title</label>
+                            <input type="text" id="formTitle" name="formTitle"
+                                placeholder="e.g. Digital Marketing Masterclass" maxlength="80" required>
+                        </div>
+
+                        <div class="builder-field">
+                            <label for="formDescription">Form description</label>
+                            <textarea name="formDescription" id="formDescription" rows="4" maxlength="500"
+                                placeholder="Describe your event, product or service..." required></textarea>
+                        </div>
+
+                        <div class="builder-field">
+                            <label for="formCategory">Form category</label>
+                            <select name="formCategory" id="formCategory" required>
+                                <option value="">Select a category</option>
+                                <option value="course">Online course</option>
+                                <option value="event">Event registration</option>
+                                <option value="mentorship">Mentorship</option>
+                                <option value="digital-product">Digital product</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="builder-divider"></div>
+
+                        <div class="builder-section-heading payment-heading">
+                            <h3>Payment configuration</h3>
+                            <p>Choose whether customers need to pay to submit this form.</p>
+                        </div>
+
+                        <div class="builder-field">
+                            <label for="paymentType">Payment type</label>
+                            <select name="paymentType" id="paymentType" required>
+                                <option value="paid">Paid registration</option>
+                                <option value="free">Free registration</option>
+                            </select>
+                        </div>
+
+                        <div id="paymentOptions">
+
+                            <div class="builder-field">
+                                <label for="currency">Currency</label>
+                                <select name="currency" id="currency">
+                                    <option value="NGN">NGN - Nigerian Naira</option>
+                                    <option value="USD">USD - US Dollar</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                    <option value="EUR">EUR - Euro</option>
+                                </select>
+                            </div>
+
+                            <div class="builder-field">
+                                <label for="price">Registration price</label>
+                                <input type="number" id="price" name="price" min="1" step="0.01"
+                                    placeholder="e.g. 5000">
+                            </div>
+
+                            <div class="builder-field">
+                                <label for="paymentProvider">Payment provider</label>
+                                <select name="paymentProvider" id="paymentProvider">
+                                    <option value="">Select a provider</option>
+                                    <option value="stripe">Stripe - Recommended</option>
+                                    <option value="paystack">Paystack - Alternative</option>
+                                </select>
+                            </div>
+
+                            <div class="provider-recommendation">
+                                <span class="recommended-badge">RECOMENDED</span>
+                                <strong>Stripe</strong>
+                                <p>
+                                    Stripe Connect is our recommended platform payment solution.
+                                    Availability depends on your business location and account eligibility.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="builder-divider"></div>
+
+
+                        <div class="builder-section-heading">
+                            <h3>Custom form fields</h3>
+                            <p>Add the questions customers will answer when registering.</p>
+                        </div>
+
+                        <div id="customFieldsList">
+                            <div class="empty-fields-message" id="emptyFieldsMessage">
+                                <p>No custom fields added yet.</p>
+                                <small>Start by adding fields below.</small>
+                            </div>
+                        </div>
+
+                        <div class="add-field-controls">
+                            <select name="fieldType" id="fieldType">
+                                <option value="">Select field type</option>
+                                <option value="text">Short text</option>
+                                <option value="textarea">Long text</option>
+                                <option value="email">Email address</option>
+                                <option value="tel">Phone number</option>
+                                <option value="number">Number</option>
+                                <option value="select">Dropdown</option>
+                                <option value="checkbox">Checkbox</option>
+                            </select>
+
+                            <button id="addFieldButton" type="button">+ Add Field</button>
+                        </div>
+
+
+                        <div class="builder-divider"></div>
+
+                        <button class="create-button" id="createFormButton" type="submit">
+                            Create Form
+                        </button>
+
+                        <p id="builderMessage" class="builder-message" role="status" aria-live="polite"></p>
+
+                    </form>
+
+                </section>
+
+                <aside class="builder-side-column">
+
+                    <section class="content-card builder-help">
+
+                        <h3>How FormPay works</h3>
+                        <p>Complete these steps to create and publish your registration form.</p>
+
+                        <div class="builder-step active-step">
+                            <span>1</span>
+                            <div>
+                                <strong>Form information</strong>
+                                <small>Enter your form title, description and category.</small>
+                            </div>
+                        </div>
+
+                        <div class="builder-step">
+                            <span>2</span>
+                            <div>
+                                <strong>Custom fields</strong>
+                                <small>Add the questions customers will answer.</small>
+                            </div>
+                        </div>
+
+                        <div class="builder-step">
+                            <span>3</span>
+                            <div>
+                                <strong>Payment configuration</strong>
+                                <small>Set your registration price and payment provider.</small>
+                            </div>
+                        </div>
+
+                        <div class="builder-step">
+                            <span>4</span>
+                            <div>
+                                <strong>Publish form</strong>
+                                <small>Review your form and share its registration link.</small>
+                            </div>
+                        </div>
+
+                        <div class="help-note">
+                            <strong>Need help?</strong>
+                            <p>Make sure your form details and payment settings are correct before publishing.</p>
+                        </div>
+
+                    </section>
+
+                    <section class="content-card preview-card">
+
+                        <div class="preview-heading">
+                            <h3>Live form preview</h3>
+                            <span>PREVIEW</span>
+                        </div>
+
+                        <div id="formPreview">
+                            <h4 id="previewTitle">Your form title</h4>
+                            <p id="previewDescription">Your form description will appear here.</p>
+                            <div id="previewPayment"></div>
+                            <div id="previewFields">
+                                <p class="preview-empty">Your custom fields will appear here.</p>
+                            </div>
+                        </div>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/builder.js"></script>
+
+</body>
+
+</html>

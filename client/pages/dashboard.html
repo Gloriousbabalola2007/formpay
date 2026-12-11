@@ -9,6 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../css/dashboard.css">
@@ -24,6 +25,7 @@
             <a href="../index.html" class="brand">
                 Form<span>Pay</span>
             </a>
+
             <button class="close-sidebar" id="closeSidebar" aria-label="Close navigation">
                 &times;
             </button>
@@ -36,11 +38,11 @@
                     <span>▦</span> Overview
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="#formsContainer" class="nav-link">
                     <span>▤</span> Forms
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="submissions.html" class="nav-link">
                     <span>☷</span> Submissions
                 </a>
 
@@ -53,12 +55,15 @@
             <p class="sidebar-label settings-label">PREFERENCES</p>
 
             <nav class="sidebar-nav">
+
                 <a href="#" class="nav-link">
                     <span>⚙</span> Settings
                 </a>
+
             </nav>
 
             <div class="sidebar-bottom">
+
                 <div class="user-avatar">GU</div>
 
                 <div class="user-details">
@@ -66,15 +71,18 @@
                     <small>Organiser account</small>
                 </div>
 
-                <a href="login.html" class="logout-link" title="Log out">↪</a>
+                <a href="login.html" class="logout-link" title="Log out">
+                    ↪
+                </a>
+
             </div>
 
         </aside>
 
-
         <!-- Main Content -->
         <main class="main-content">
 
+            <!-- Header -->
             <header class="topbar">
 
                 <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
@@ -83,137 +91,124 @@
 
                 <div>
                     <h2>Overview</h2>
+                    <h2>Welcome, <span id="userName">Loading...</span></h2>
                     <p>Welcome back! Here's what's happening with your business.</p>
                 </div>
 
-                <button class="create-button">
+                <a href="create-form.html" class="create-button">
                     + Create Form
-                </button>
+                </a>
 
             </header>
 
-
-            <!-- Statistics -->
+            <!-- Dashboard Statistics -->
             <section class="stats-grid">
 
                 <div class="stat-card">
                     <p>Total Forms</p>
-                    <h2>08</h2>
+                    <h2 id="totalForms">0</h2>
                     <small>Forms created</small>
                 </div>
 
                 <div class="stat-card">
                     <p>Total Submissions</p>
-                    <h2>246</h2>
-                    <small>Across all forms</small>
+                    <h2 id="totalSubmissions">0</h2>
+                    <small>Registrations received</small>
                 </div>
 
                 <div class="stat-card">
                     <p>Successful Payments</p>
-                    <h2>189</h2>
-                    <small>Verified payments</small>
+                    <h2 id="successfulPayments">0</h2>
+                    <small>Payment integration pending</small>
                 </div>
 
                 <div class="stat-card">
                     <p>Gross Sales</p>
-                    <h2>₦845,000</h2>
-                    <small>Illustrative amount</small>
+                    <h2 id="grossSales">₦0</h2>
+                    <small>Payment integration pending</small>
                 </div>
 
             </section>
 
-
-            <!-- Dashboard Content -->
+            <!-- Recent Forms and Activity -->
             <section class="dashboard-grid">
 
+                <!-- Forms Table -->
                 <div class="content-card">
 
                     <div class="card-heading">
+
                         <div>
                             <h3>Recent Forms</h3>
-                            <p>Monitor your recently created forms.</p>
+                            <p>Manage and monitor your created forms.</p>
                         </div>
 
-                        <a href="#">View all</a>
+                        <a href="#formsContainer">View all</a>
+
                     </div>
 
                     <div class="table-wrapper">
+
                         <table>
+
                             <thead>
                                 <tr>
                                     <th>Form name</th>
-                                    <th>Submissions</th>
+                                    <th>Category</th>
+                                    <th>Payment</th>
                                     <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
 
-                            <tbody>
-                                <tr>
-                                    <td>Webinar Registration</td>
-                                    <td>85</td>
-                                    <td><span class="status active-status">Active</span></td>
-                                </tr>
+                            <tbody id="formsContainer">
 
                                 <tr>
-                                    <td>Digital Marketing Course</td>
-                                    <td>64</td>
-                                    <td><span class="status active-status">Active</span></td>
+                                    <td colspan="6">Loading your forms...</td>
                                 </tr>
 
-                                <tr>
-                                    <td>Business Mentorship</td>
-                                    <td>40</td>
-                                    <td><span class="status draft-status">Draft</span></td>
-                                </tr>
                             </tbody>
+
                         </table>
+
                     </div>
 
                 </div>
 
-
+                <!-- Recent Activity -->
                 <div class="content-card activity-card">
 
                     <div class="card-heading">
+
                         <div>
                             <h3>Recent Activity</h3>
                             <p>Latest account activity.</p>
                         </div>
+
                     </div>
 
-                    <div class="activity-item">
-                        <span class="activity-icon">✓</span>
-                        <div>
-                            <strong>Payment received</strong>
-                            <p>Webinar Registration</p>
-                            <small>Illustrative activity</small>
-                        </div>
-                    </div>
+                    <div id="activityContainer">
 
-                    <div class="activity-item">
-                        <span class="activity-icon">+</span>
-                        <div>
-                            <strong>New form created</strong>
-                            <p>Digital Marketing Course</p>
-                            <small>Illustrative activity</small>
-                        </div>
-                    </div>
+                        <div class="activity-item">
 
-                    <div class="activity-item">
-                        <span class="activity-icon">✓</span>
-                        <div>
-                            <strong>New submission</strong>
-                            <p>Business Mentorship</p>
-                            <small>Illustrative activity</small>
+                            <span class="activity-icon">...</span>
+
+                            <div>
+                                <strong>Loading activity...</strong>
+                                <p>Please wait while we retrieve your latest activity.</p>
+                                <small>Loading</small>
+                            </div>
+
                         </div>
+
                     </div>
 
                 </div>
 
             </section>
 
-
-            <!-- Empty Section for Quick Actions -->
+            <!-- Quick Actions -->
             <section class="content-card quick-actions">
 
                 <h3>Quick Actions</h3>
@@ -221,8 +216,15 @@
                 <p>What would you like to do today?</p>
 
                 <div class="action-buttons">
-                    <button class="create-button">+ Create a payment form</button>
-                    <button class="secondary-button">View transactions</button>
+
+                    <a href="create-form.html" class="create-button">
+                        + Create a payment form
+                    </a>
+
+                    <button class="secondary-button" type="button">
+                        View transactions
+                    </button>
+
                 </div>
 
             </section>

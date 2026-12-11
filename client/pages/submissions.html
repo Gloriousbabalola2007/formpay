@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Submissions | FormPay</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f8fc;
+            color: #202338;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            text-decoration: none;
+            color: #1f2937;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #635bff;
+        }
+
+        .back {
+            color: #635bff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777b8d;
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #eceef4;
+            min-width: 200px;
+        }
+
+        .stat-card span {
+            color: #777b8d;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #eceef4;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 20px;
+            border-bottom: 1px solid #eceef4;
+            font-weight: 700;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th,
+        td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #f0f1f5;
+            font-size: 14px;
+        }
+
+        th {
+            color: #777b8d;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .view-btn {
+            background: #635bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 14px;
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            background: #5148e5;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #e8f8ef;
+            color: #16834a;
+            font-size: 12px;
+        }
+
+        .message {
+            padding: 25px;
+            text-align: center;
+            color: #777b8d;
+        }
+
+        .details {
+            display: none;
+            padding: 20px;
+            background: #f8f8ff;
+            border-bottom: 1px solid #eceef4;
+        }
+
+        .details.open {
+            display: block;
+        }
+
+        .answer {
+            padding: 12px 0;
+            border-bottom: 1px solid #e8e9f1;
+        }
+
+        .answer:last-child {
+            border-bottom: none;
+        }
+
+        .answer strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .answer span {
+            color: #55596b;
+            overflow-wrap: anywhere;
+        }
+
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            border-bottom: 1px solid #eceef4;
+            flex-wrap: wrap;
+        }
+
+        .toolbar input,
+        .toolbar select {
+            padding: 11px 13px;
+            border: 1px solid #e1e3ec;
+            border-radius: 7px;
+            outline: none;
+            background: white;
+            color: #202338;
+            font-size: 13px;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .toolbar input:focus,
+        .toolbar select:focus {
+            border-color: #635bff;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .export-btn {
+            background: #635bff;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .export-btn:hover {
+            background: #5148e5;
+        }
+
+        @media (max-width: 600px) {
+            .toolbar {
+                align-items: stretch;
+            }
+
+            .toolbar-actions {
+                width: 100%;
+            }
+
+            .toolbar select,
+            .export-btn {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .stats {
+                flex-direction: column;
+            }
+
+            .stat-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+        <div class="topbar">
+            <a href="../index.html" class="brand">
+                Form<span>Pay</span>
+            </a>
+            <a href="dashboard.html" class="back">← Back to Dashboard</a>
+        </div>
+
+        <h1>Form Submissions</h1>
+        <p class="subtitle" id="formTitle">Loading form information...</p>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span>Total Registrations</span>
+                <h2 id="submissionCount">0</h2>
+            </div>
+        </div>
+
+        <section class="panel">
+            <div class="panel-header">Registration Records</div>
+
+            <div class="toolbar">
+                <input type="search" id="searchInput" placeholder="Search by name or email...">
+
+                <div class="toolbar-actions">
+                    <select id="dateFilter">
+                        <option value="all">All dates</option>
+                        <option value="today">Today</option>
+                        <option value="7">Last 7 days</option>
+                        <option value="30">Last 30 days</option>
+                    </select>
+
+                    <button type="button" class="export-btn" id="exportBtn">
+                        Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <div id="message" class="message">
+                Loading registrations...
+            </div>
+
+            <div class="table-wrap">
+                <table id="submissionsTable" hidden>
+                    <thead>
+                        <tr>
+                            <th>Registrant</th>
+                            <th>Email</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissionsContainer"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/submissions.js"></script>
+</body>
+
+</html>
