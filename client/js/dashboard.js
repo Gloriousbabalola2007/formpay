@@ -1,5 +1,5 @@
 
-const API_BASE_URL = 'http://127.0.0.1:5000/api';
+const API_BASE_URL = 'https://formpay-api.onrender.com/api';
 const API_URL = `${API_BASE_URL}/forms`;
 
 const menuToggle = document.getElementById('menuToggle');

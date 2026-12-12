@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:5000/api/forms';
+const API_URL = 'https://formpay-api.onrender.com/api/forms';
 
 const params = new URLSearchParams(window.location.search);
 const formId = params.get('id');

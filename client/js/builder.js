@@ -1,4 +1,4 @@
-const BUILDER_API_URL = 'http://127.0.0.1:5000/api';
+const API_BASE_URL = 'https://formpay-api.onrender.com/api';
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('creatform');
 
